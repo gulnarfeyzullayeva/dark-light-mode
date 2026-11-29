@@ -1,0 +1,177 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap");
+
+/*
+  No JSX changes needed.
+  Your code sets  document.body.style.backgroundColor = "black"  in dark mode,
+  so the selector  body[style*="background-color: black"]  detects dark mode
+  from CSS alone.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Page ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+/* Light: warm sunrise wash at the top of the page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, #ffe6b0 0%, transparent 70%);
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+/* Dark: indigo glow + stars */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 28% 68%, #fff, transparent),
+    radial-gradient(2px 2px at 41% 14%, #cfd8ff, transparent),
+    radial-gradient(1px 1px at 57% 82%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 66% 36%, #fff, transparent),
+    radial-gradient(1px 1px at 78% 72%, #cfd8ff, transparent),
+    radial-gradient(2px 2px at 88% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 93% 58%, #fff, transparent),
+    radial-gradient(1px 1px at 7% 84%, #cfd8ff, transparent),
+    radial-gradient(1.5px 1.5px at 49% 52%, #fff, transparent),
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(80, 70, 190, 0.4) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body[style*="background-color: black"]::before {
+  opacity: 0;
+}
+
+body[style*="background-color: black"]::after {
+  opacity: 1;
+}
+
+/* ---------- Content ---------- */
+#root > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* The sun / moon: drawn in CSS, sits above the heading */
+#root > div::before {
+  content: "";
+  width: min(40vw, 160px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: #ffcf4d;
+  box-shadow:
+    0 0 70px 24px rgba(255, 185, 60, 0.55),
+    0 0 200px 70px rgba(255, 140, 50, 0.25),
+    inset -0 -0 0 0 rgba(0, 0, 0, 0);
+  transition: background-color 0.6s ease, box-shadow 0.6s ease;
+  animation: sun-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body[style*="background-color: black"] #root > div::before {
+  background-color: #e8ebf7;
+  box-shadow:
+    0 0 60px 14px rgba(150, 170, 255, 0.35),
+    0 0 180px 60px rgba(110, 120, 255, 0.2),
+    inset -28px -12px 0 -2px rgba(95, 105, 160, 0.55);
+  animation: moon-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes sun-rise {
+  from { transform: translateY(40px) scale(0.85); opacity: 0.3; }
+  to   { transform: translateY(0) scale(1);       opacity: 1; }
+}
+
+@keyframes moon-rise {
+  from { transform: translateY(-40px) scale(0.85); opacity: 0.3; }
+  to   { transform: translateY(0) scale(1);        opacity: 1; }
+}
+
+/* ---------- Heading ---------- */
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 9vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* ---------- Button ---------- */
+button {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background-color: #141414;
+  border: none;
+  border-radius: 999px;
+  padding: 0.9rem 2.2rem;
+  cursor: pointer;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.6s ease,
+    color 0.6s ease;
+}
+
+body[style*="background-color: black"] button {
+  color: #0b0b14;
+  background-color: #f1f3ff;
+  box-shadow: 0 10px 40px -8px rgba(150, 170, 255, 0.5);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.55);
+}
+
+body[style*="background-color: black"] button:hover {
+  box-shadow: 0 16px 50px -8px rgba(150, 170, 255, 0.7);
+}
+
+button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
